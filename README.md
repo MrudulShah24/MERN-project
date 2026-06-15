@@ -1,190 +1,120 @@
-# EduForge - Advanced Online Learning Platform
+# ⚡ EduForge: Advanced MERN E-Learning Platform
 
-EduForge is a full-stack educational platform designed to provide a seamless learning experience similar to platforms like Coursera and Udemy. It features a modern, responsive interface and a robust backend with advanced recommendation algorithms and course management features.
+<p align="center">
+  <img src="https://img.shields.io/badge/MERN-Stack-blue.svg" alt="MERN Stack" />
+  <img src="https://img.shields.io/badge/AI--Copilot-Gemini%202.5-orange.svg" alt="AI Copilot" />
+  <img src="https://img.shields.io/badge/Sandbox-V8%20VM-emerald.svg" alt="Code Sandbox" />
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
+</p>
 
-## ✨ Key Features
+EduForge is a high-performance, feature-rich MERN stack educational platform modeled after Coursera and Udemy. It is built to offer a premium, interactive learning journey featuring personalized AI study partners, a secure sandboxed coding playground for practice, timezone-aligned metrics, and automated cryptographic certificates.
 
-- **User Authentication:** Secure registration, login, and JWT-based session management
-- **Course Catalog:** Browse, search, and filter courses by category, level, and more
-- **Personalized Recommendations:** AI-driven course recommendations based on user preferences and behavior
-- **Dual-Mode AI Copilot:** Context-aware study assistant powered by Google Gemini 2.5 Flash API, featuring an intelligent Local NLP tokenizer fallback for offline usage
-- **Interactive Coding Sandbox:** Real-time sandboxed execution of JavaScript (V8 `vm` context) and Python (subprocess execution) with automated test case validation, input piping (`stdin`), and comment-stripping cheats protection
-- **Interactive Learning:** Video lectures, quizzes, code exercises, and lesson content
-- **Progress Tracking & Analytics:** Timezone-aligned learning velocity metrics and progress synchronization
-- **Course Discussions:** Q&A forums and discussion boards for each course
-- **Certificate Generation & Verification:** Automated certificate creation with a public cryptographic verification system
-- **Course Analytics:** Comprehensive analytics for instructors and administrators
-- **Admin Dashboard:** Complete management interface for courses, users, and platform data
+---
 
-## 🚀 Recent Updates
+## 🚀 Key Modules & Capabilities
 
-- **Secure Interactive Coding Sandbox:** Replaced mock code simulations with a fully sandboxed code executor using Node's native V8 `vm` context (JavaScript) and isolated process spawning (Python) with robust error reporting and execution timeouts.
-- **Generative AI Copilot / Assistant:** Direct Google Gemini REST integration (`gemini-2.5-flash`) that acts as a global program advisor and a contextual in-course syllabus tutor, complete with an offline Local NLP keyword ranking fallback.
-- **Timezone Sync in Learning Velocity Graph:** Mapped dashboard activity logs to local browser calendar days, fixing graph timezone offset display issues.
-- **Simplified Recommendation System:** Enhanced recommendation engine with "For You" and "Trending" tabs
-- **Improved Navigation:** Optimized scrolling behavior when navigating between course pages
-- **Certificate Verification:** Public verification system for course certificates
-- **Enhanced Quiz System:** Improved quiz validation and results visualization
-- **Video Player Upgrades:** Better video playback controls and progress tracking
-- **Enrollment Fixes:** Resolved issues with course enrollment visibility and tracking
+### 💻 1. Interactive Coding Sandbox
+* **Real-time V8 Compilation:** Run JavaScript and Python solutions directly in the browser. JavaScript execution occurs inside secure Node.js `vm` contexts.
+* **Cheating Prevention:** Automatically strips single-line and multi-line comments from student submissions to prevent bypasses of keyword checks.
+* **Piped Inputs (`stdin`):** Supports Python program execution with custom inputs and stdout capture.
+* **Detailed Assertions:** Gives students detailed feedback (e.g., mismatch of stdout vs. return values).
 
-## 🔧 Tech Stack
+### 🤖 2. Dual-Mode AI Study Buddy
+* **Gemini 2.5 Flash API:** Acts as an intelligent tutor mapping course modules, current lesson context, and user progress.
+* **Local NLP Fallback:** Uses a custom TF-IDF keyword scorer to index and match course materials offline.
+* **Smart Search:** Seamlessly resolves course detail lookups using exact title matches and 24-character hexadecimal MongoDB ObjectIds.
 
-### Frontend
-- **React:** Component-based UI library
-- **React Router:** Client-side routing
-- **Tailwind CSS:** Utility-first styling framework
-- **Lucide React:** Modern icon library
-- **Recharts:** Interactive data visualization
-- **Axios:** Promise-based HTTP client
+### 📈 3. Timezone-Aligned Student Analytics
+* **Calendar-Day Syncing:** Dashboard charts and learning velocity graphs are aligned to the user's local timezone calendar days to guarantee accurate activity logging.
 
-### Backend
-- **Node.js:** JavaScript runtime
-- **Express:** Web application framework
-- **MongoDB:** NoSQL database
-- **Mongoose:** MongoDB object modeling
-- **JWT:** Authentication mechanism
-- **bcrypt:** Password hashing library
+### 📜 4. Automated Certificates & Verification
+* **Verification Portal:** Public verification portal to cryptographically verify certificate credentials.
 
-## 📋 Project Structure
+---
 
-```
-eduforge-client/           # Frontend React application
-├── public/                # Static files
-└── src/
-    ├── assets/            # Images, icons, etc.
-    ├── components/        # Reusable UI components
-    │   ├── CourseCard.jsx
-    │   ├── CourseRecommendations.jsx
-    │   ├── VideoPlayer.jsx
-    │   ├── Quiz.jsx
-    │   └── ...
-    ├── context/           # React context providers
-    ├── pages/             # Page components
-    │   ├── CourseDetails.jsx
-    │   ├── Dashboard.jsx
-    │   ├── Login.jsx
-    │   └── ...
-    ├── services/          # API service layer
-    └── utils/             # Helper functions
+## 🛠️ Architecture
 
-eduforge-server/           # Backend Node.js/Express application
-├── controllers/           # Request handlers
-│   ├── authController.js
-│   ├── courseController.js
-│   ├── recommendationController.js
-│   └── ...
-├── middleware/            # Express middleware
-├── models/                # Mongoose data models
-│   ├── User.js
-│   ├── Course.js
-│   ├── Enrollment.js
-│   └── ...
-├── routes/                # API routes
-├── scripts/               # Utility scripts
-└── utils/                 # Helper functions
+```mermaid
+graph TD
+    Client[React Client] <--> |REST API / JSON| Server[Node/Express Server]
+    Server <--> Database[(MongoDB)]
+    Server <--> |REST HTTP| Gemini[Google Gemini 2.5 API]
+    Server --> |Isolated V8 Context| JSVM[Node VM Module]
+    Server --> |Child Process| Python[Python Sandbox]
 ```
 
-## 🛠️ Installation & Setup
+---
+
+## 🔧 Installation & Setup
 
 ### Prerequisites
-- Node.js (v14 or higher)
-- MongoDB (local or Atlas)
-- npm or yarn
+* Node.js (v18+)
+* MongoDB (Local instance or MongoDB Atlas)
+* Python 3 (For Python exercises)
 
-### Backend Setup
+### 1. Backend Setup
 1. Navigate to the server directory:
    ```bash
    cd eduforge-server
    ```
-
 2. Install dependencies:
    ```bash
    npm install
    ```
-
-3. Create a `.env` file with the following variables:
-   ```
+3. Create a `.env` file in the root of `eduforge-server`:
+   ```env
    PORT=5000
-   MONGODB_URI=your_mongodb_connection_string
+   MONGO_URI=mongodb://localhost:27017/eduforgeDB
    JWT_SECRET=your_jwt_secret
-   GEMINI_API_KEY=your_google_gemini_api_key  # Optional: Activates Generative AI Copilot (falls back to Local NLP if omitted)
+   GEMINI_API_KEY=your_gemini_api_key_here  # Optional: Falls back to local NLP if not specified
    ```
-
-4. Start the server:
+4. Start the development server:
    ```bash
-   npm start
+   npm run dev
    ```
 
-### Frontend Setup
+### 2. Frontend Setup
 1. Navigate to the client directory:
    ```bash
    cd eduforge-client
    ```
-
 2. Install dependencies:
    ```bash
    npm install
    ```
-
-3. Start the development server:
+3. Start the Vite development server:
    ```bash
    npm start
    ```
 
-## 📚 API Endpoints
+---
 
-### Authentication
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - Authenticate user and get token
-- `GET /api/auth/me` - Get current user profile
+## 📚 API Architecture
 
-### Courses
-- `GET /api/courses` - Get all courses
-- `GET /api/courses/:id` - Get course details
-- `POST /api/courses` - Create a new course (admin only)
-- `PUT /api/courses/:id` - Update course (admin only)
-- `DELETE /api/courses/:id` - Delete course (admin only)
+| Category | Method | Endpoint | Description |
+| :--- | :--- | :--- | :--- |
+| **Auth** | `POST` | `/api/auth/register` | Register a new account |
+| **Auth** | `POST` | `/api/auth/login` | Authenticate and obtain JWT token |
+| **Courses** | `GET` | `/api/courses` | List all published courses |
+| **Courses** | `GET` | `/api/courses/:id` | Retrieve course details & syllabus |
+| **AI Copilot** | `POST` | `/api/courses/ask-assistant` | Query global AI advisor |
+| **AI Copilot** | `POST` | `/api/courses/:courseId/ask-assistant` | Contextual chatbot inside active course |
+| **Sandbox** | `POST` | `/api/lessons/code/run` | Execute scratch code in VM |
+| **Sandbox** | `POST` | `/api/lessons/courses/:cId/modules/:mId/lessons/:lId/code/submit` | Grade coding exercise |
+| **Sandbox** | `POST` | `/api/lessons/courses/:cId/modules/:mId/lessons/:lId/code/save` | Save draft code |
+| **Sandbox** | `GET` | `/api/lessons/courses/:cId/modules/:mId/lessons/:lId/code` | Retrieve saved code |
 
-### Recommendations
-- `GET /api/recommendations` - Get personalized course recommendations
-- `GET /api/recommendations/trending` - Get trending courses
-
-### Enrollments
-- `POST /api/enrollments` - Enroll in a course
-- `GET /api/enrollments/user` - Get current user's enrollments
-- `GET /api/enrollments/course/:courseId` - Get course enrollments (admin only)
-
-### Progress
-- `GET /api/progress/:courseId` - Get user progress in a course
-- `PUT /api/progress/:courseId` - Update user progress
-- `GET /api/progress/analytics` - Get aggregated progress data
-
-### AI Copilot & Assistant
-- `POST /api/courses/ask-assistant` - Ask global program advisor (Gemini LLM / Local NLP)
-- `POST /api/courses/:courseId/ask-assistant` - Ask course tutor with context (Gemini LLM / Local NLP)
-
-### Code Execution Sandbox
-- `POST /api/lessons/code/run` - Sandbox run code for practice (JS/Python Executor)
-- `POST /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code/submit` - Submit solution for grading
-- `POST /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code/save` - Save draft code
-- `GET /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code` - Retrieve saved code draft
-
-### Certificates
-- `GET /api/certificates/user` - Get user's earned certificates
-- `GET /api/certificates/:id` - Get certificate details
-- `GET /api/certificates/verify/:code` - Verify certificate authenticity
+---
 
 ## 🔒 Security Features
-- JWT-based authentication
-- Password hashing
-- Role-based access control
-- Protected routes
-- Input validation
+* JWT-based authentication
+* Password hashing with bcrypt
+* Role-based access control (Admin, Instructor, Student)
+* Input validation and NoSQL query injection sanitization
 
-## 🧪 Testing
+---
 
-### Running Tests
+## 🧪 Testing & Verification
 ```bash
 # Backend tests
 cd eduforge-server
@@ -194,26 +124,3 @@ npm test
 cd eduforge-client
 npm test
 ```
-
-## 🚀 Deployment
-
-The application can be deployed using various platforms:
-
-### Frontend
-- Vercel
-- Netlify
-- AWS S3 + CloudFront
-
-### Backend
-- Heroku
-- AWS EC2
-- Digital Ocean
-
-## 🤝 Contributing
-Please read CONTRIBUTING.md for details on our code of conduct and the process for submitting pull requests.
-
-## 📄 License
-This project is licensed under the MIT License - see the LICENSE.md file for details.
-
-## 👥 Team
-- Your Team Members Here
