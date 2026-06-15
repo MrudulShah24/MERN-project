@@ -7,15 +7,20 @@ EduForge is a full-stack educational platform designed to provide a seamless lea
 - **User Authentication:** Secure registration, login, and JWT-based session management
 - **Course Catalog:** Browse, search, and filter courses by category, level, and more
 - **Personalized Recommendations:** AI-driven course recommendations based on user preferences and behavior
+- **Dual-Mode AI Copilot:** Context-aware study assistant powered by Google Gemini 2.5 Flash API, featuring an intelligent Local NLP tokenizer fallback for offline usage
+- **Interactive Coding Sandbox:** Real-time sandboxed execution of JavaScript (V8 `vm` context) and Python (subprocess execution) with automated test case validation, input piping (`stdin`), and comment-stripping cheats protection
 - **Interactive Learning:** Video lectures, quizzes, code exercises, and lesson content
-- **Progress Tracking:** Detailed progress metrics and visualizations
+- **Progress Tracking & Analytics:** Timezone-aligned learning velocity metrics and progress synchronization
 - **Course Discussions:** Q&A forums and discussion boards for each course
-- **Certificate Generation:** Automated certificate creation for completed courses
+- **Certificate Generation & Verification:** Automated certificate creation with a public cryptographic verification system
 - **Course Analytics:** Comprehensive analytics for instructors and administrators
 - **Admin Dashboard:** Complete management interface for courses, users, and platform data
 
 ## 🚀 Recent Updates
 
+- **Secure Interactive Coding Sandbox:** Replaced mock code simulations with a fully sandboxed code executor using Node's native V8 `vm` context (JavaScript) and isolated process spawning (Python) with robust error reporting and execution timeouts.
+- **Generative AI Copilot / Assistant:** Direct Google Gemini REST integration (`gemini-2.5-flash`) that acts as a global program advisor and a contextual in-course syllabus tutor, complete with an offline Local NLP keyword ranking fallback.
+- **Timezone Sync in Learning Velocity Graph:** Mapped dashboard activity logs to local browser calendar days, fixing graph timezone offset display issues.
 - **Simplified Recommendation System:** Enhanced recommendation engine with "For You" and "Trending" tabs
 - **Improved Navigation:** Optimized scrolling behavior when navigating between course pages
 - **Certificate Verification:** Public verification system for course certificates
@@ -103,6 +108,7 @@ eduforge-server/           # Backend Node.js/Express application
    PORT=5000
    MONGODB_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret
+   GEMINI_API_KEY=your_google_gemini_api_key  # Optional: Activates Generative AI Copilot (falls back to Local NLP if omitted)
    ```
 
 4. Start the server:
@@ -153,6 +159,16 @@ eduforge-server/           # Backend Node.js/Express application
 - `GET /api/progress/:courseId` - Get user progress in a course
 - `PUT /api/progress/:courseId` - Update user progress
 - `GET /api/progress/analytics` - Get aggregated progress data
+
+### AI Copilot & Assistant
+- `POST /api/courses/ask-assistant` - Ask global program advisor (Gemini LLM / Local NLP)
+- `POST /api/courses/:courseId/ask-assistant` - Ask course tutor with context (Gemini LLM / Local NLP)
+
+### Code Execution Sandbox
+- `POST /api/lessons/code/run` - Sandbox run code for practice (JS/Python Executor)
+- `POST /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code/submit` - Submit solution for grading
+- `POST /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code/save` - Save draft code
+- `GET /api/lessons/courses/:courseId/modules/:moduleId/lessons/:lessonId/code` - Retrieve saved code draft
 
 ### Certificates
 - `GET /api/certificates/user` - Get user's earned certificates
